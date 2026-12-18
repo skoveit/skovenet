@@ -32,13 +32,3 @@ func ConnectToAgent() (net.Conn, error) {
 func CleanupSocket() {
 	// Named pipes are automatically cleaned up when the listener closes
 }
-
-// SocketExists checks if the agent pipe exists
-func SocketExists() bool {
-	conn, err := winio.DialPipe(SocketPath, nil)
-	if err != nil {
-		return false
-	}
-	conn.Close()
-	return true
-}

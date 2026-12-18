@@ -50,14 +50,19 @@ func TestPublishBeforeJoinCanSubscribe(t *testing.T) {
 	if err := p.Publish(topic, want); err != nil {
 		t.Fatal(err)
 	}
+	// GossipSub delivers messages asynchronously via an internal channel, so
+	// the message published before the subscription was created may arrive
+	// in-flight. Drain until we see the expected post-subscription message.
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
 	defer cancel()
-	msg, err := sub.Next(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(msg.Data, want) {
-		t.Fatalf("received %q, want %q", msg.Data, want)
+	for {
+		msg, err := sub.Next(ctx)
+		if err != nil {
+			t.Fatalf("timed out waiting for %q: %v", want, err)
+		}
+		if bytes.Equal(msg.Data, want) {
+			return
+		}
 	}
 }
 

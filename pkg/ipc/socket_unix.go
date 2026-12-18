@@ -24,9 +24,3 @@ func ConnectToAgent() (net.Conn, error) {
 func CleanupSocket() {
 	os.Remove(SocketPath)
 }
-
-// SocketExists checks if the agent socket exists
-func SocketExists() bool {
-	_, err := os.Stat(SocketPath)
-	return err == nil
-}
