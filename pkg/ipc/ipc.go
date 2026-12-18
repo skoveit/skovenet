@@ -253,7 +253,7 @@ type ControllerClient struct {
 func NewControllerClient() (*ControllerClient, error) {
 	conn, err := ConnectToAgent()
 	if err != nil {
-		return nil, fmt.Errorf("no agent running")
+		return nil, fmt.Errorf("no agent running: %w", err)
 	}
 
 	return NewControllerClientWithConn(conn), nil
